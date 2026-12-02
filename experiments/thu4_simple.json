@@ -1,0 +1,27 @@
+{
+  "note": "Thử augmentation đơn giản (lật ngang, HSV, scale, translate và offline brightness/contrast/blur/noise/jpeg lên synth) để tăng tổng quát hóa.",
+  "real": 2,
+  "synth": {
+    "count": 200
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "scale": 0.3,
+    "translate": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "blur": 1.0,
+    "noise": 8,
+    "jpeg": 30,
+    "apply_to": "synth"
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

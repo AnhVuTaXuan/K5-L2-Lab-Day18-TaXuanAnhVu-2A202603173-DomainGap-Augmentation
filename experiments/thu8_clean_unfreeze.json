@@ -1,0 +1,31 @@
+{
+  "note": "Kết hợp lọc 112 ảnh synth ban ngày sạch, tăng real=4 để cân bằng tỉ lệ, dán thêm person, imgsz=640 và mở khóa backbone (freeze=0) với 800 bước.",
+  "real": 4,
+  "synth": {
+    "count": 112,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "scale": 0.3,
+    "translate": 0.1,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "noise": 6,
+    "jpeg": 25,
+    "paste_person": 2,
+    "apply_to": "all"
+  },
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 0
+}

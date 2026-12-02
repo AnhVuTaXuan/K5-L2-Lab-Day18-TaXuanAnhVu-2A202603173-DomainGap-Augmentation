@@ -1,0 +1,98 @@
+{
+  "name": "thu8_clean_unfreeze",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp lọc 112 ảnh synth ban ngày sạch, tăng real=4 để cân bằng tỉ lệ, dán thêm person, imgsz=640 và mở khóa backbone (freeze=0) với 800 bước.",
+    "real": 4,
+    "synth": {
+      "count": 112,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "scale": 0.3,
+      "translate": 0.1,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 1,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "noise": 6,
+      "jpeg": 25,
+      "paste_person": 2,
+      "apply_to": "all"
+    },
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 112,
+    "augmented": 142
+  },
+  "device": "0",
+  "train_seconds": 158,
+  "labels": "3edd47a87daa",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 13,
+        "fp": 23,
+        "ap50": 40.5,
+        "recall": 54.2,
+        "precision": 36.1
+      },
+      "car": {
+        "support": 103,
+        "tp": 73,
+        "fp": 21,
+        "ap50": 75.0,
+        "recall": 70.9,
+        "precision": 77.7
+      },
+      "all": {
+        "support": 127,
+        "tp": 86,
+        "fp": 44,
+        "ap50": 57.8,
+        "recall": 67.7,
+        "precision": 66.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 2,
+        "ap50": 99.9,
+        "recall": 100.0,
+        "precision": 92.9
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 2,
+        "ap50": 99.4,
+        "recall": 95.5,
+        "precision": 91.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 4,
+        "ap50": 99.7,
+        "recall": 97.9,
+        "precision": 92.2
+      }
+    }
+  }
+}

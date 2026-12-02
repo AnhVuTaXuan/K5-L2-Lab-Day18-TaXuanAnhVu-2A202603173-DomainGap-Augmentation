@@ -1,0 +1,28 @@
+{
+  "note": "Thử đổi phong cách ảnh synthetic sang màu sắc ảnh thật bằng Fourier Domain Adaptation (style='fda') kết hợp aug đơn giản và mosaic.",
+  "real": 2,
+  "synth": {
+    "count": 200
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "scale": 0.3,
+    "translate": 0.1,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 1,
+    "style": "fda",
+    "brightness": 0.15,
+    "contrast": 0.15,
+    "noise": 6,
+    "jpeg": 25,
+    "apply_to": "synth"
+  },
+  "iterations": 600,
+  "imgsz": 480,
+  "freeze": 10
+}

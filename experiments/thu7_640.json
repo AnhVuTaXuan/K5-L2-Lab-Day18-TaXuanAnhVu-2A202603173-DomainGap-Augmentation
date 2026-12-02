@@ -1,0 +1,27 @@
+{
+  "note": "Giữ cấu hình thu4_simple tốt nhất, tăng imgsz lên 640 và iterations lên 600 để cải thiện phát hiện car và person cỡ nhỏ ở xa.",
+  "real": 2,
+  "synth": {
+    "count": 200
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "scale": 0.3,
+    "translate": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "blur": 1.0,
+    "noise": 8,
+    "jpeg": 30,
+    "apply_to": "synth"
+  },
+  "iterations": 600,
+  "imgsz": 640,
+  "freeze": 10
+}

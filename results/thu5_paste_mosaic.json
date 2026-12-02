@@ -1,0 +1,97 @@
+{
+  "name": "thu5_paste_mosaic",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Bật augmentation nâng cao mosaic=0.8 và dán vật thể nhỏ (paste_car=4, paste_person=3) ở offline để cải thiện phát hiện vật nhỏ và lớp person.",
+    "real": 2,
+    "synth": {
+      "count": 200
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "scale": 0.3,
+      "translate": 0.1,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 1,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "blur": 1.0,
+      "noise": 8,
+      "jpeg": 30,
+      "paste_car": 4,
+      "paste_person": 3,
+      "apply_to": "synth"
+    },
+    "iterations": 600,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 60,
+    "synth": 200,
+    "augmented": 200
+  },
+  "device": "0",
+  "train_seconds": 99,
+  "labels": "3edd47a87daa",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 11,
+        "fp": 9,
+        "ap50": 40.5,
+        "recall": 45.8,
+        "precision": 55.0
+      },
+      "car": {
+        "support": 103,
+        "tp": 62,
+        "fp": 17,
+        "ap50": 69.2,
+        "recall": 60.2,
+        "precision": 78.5
+      },
+      "all": {
+        "support": 127,
+        "tp": 73,
+        "fp": 26,
+        "ap50": 54.9,
+        "recall": 57.5,
+        "precision": 73.7
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      }
+    }
+  }
+}
